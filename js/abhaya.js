@@ -28,3 +28,20 @@
     m.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){box.querySelector('[name=name]').focus()},50);
   });
 })();
+(function(){
+  var WA='91XXXXXXXXXX', TEL='+91XXXXXXXXXX', PHONE='+91 XXXXX XXXXX';
+  var p=document.createElement('div');p.className='ab-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Contact Abhaya Pest Control');
+  p.innerHTML='<button class="ab-pop-x" aria-label="Close">&times;</button>'+
+   '<div class="ab-pop-top"><img src="images/logo2.png" alt="Abhaya Pest Control"><div><b>Pest problem at home?</b><span>Talk to our expert now · Free quote</span></div></div>'+
+   '<div class="ab-pop-btns"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Abhaya Pest Control, I need pest control service. Please share details.')+'"><i class="fab fa-whatsapp"></i> WhatsApp us</a>'+
+   '<a class="call" href="tel:'+TEL+'"><i class="fas fa-phone-alt"></i> Call now</a></div>'+
+   '<div class="ab-pop-num">'+PHONE+' · All days 8 am – 7 pm</div>';
+  document.body.appendChild(p);
+  var seen=false;try{seen=sessionStorage.getItem('abPop')==='1'}catch(e){}
+  function show(){p.classList.add('on')}
+  function hide(){p.classList.remove('on');try{sessionStorage.setItem('abPop','1')}catch(e){}}
+  p.querySelector('.ab-pop-x').onclick=hide;
+  p.querySelectorAll('.ab-pop-btns a').forEach(function(a){a.addEventListener('click',hide)});
+  if(!seen) setTimeout(show,6000);
+  document.querySelectorAll('.ab-float a').forEach(function(a){a.addEventListener('mouseenter',function(){})});
+})();
