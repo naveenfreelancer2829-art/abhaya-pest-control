@@ -1,5 +1,5 @@
 (function(){
-  var WA='91XXXXXXXXXX', PHONE='+91 XXXXX XXXXX';
+  var WA='917411657400', PHONE='+91 74116 57400';
   function bind(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
@@ -29,7 +29,7 @@
   });
 })();
 (function(){
-  var WA='91XXXXXXXXXX', TEL='+91XXXXXXXXXX', PHONE='+91 XXXXX XXXXX';
+  var WA='917411657400', TEL='+917411657400', PHONE='+91 74116 57400';
   var p=document.createElement('div');p.className='ab-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Contact Abhaya Pest Control');
   p.innerHTML='<button class="ab-pop-x" aria-label="Close">&times;</button>'+
    '<div class="ab-pop-top"><img src="images/logo2.png" alt="Abhaya Pest Control"><div><b>Pest problem at home?</b><span>Talk to our expert now · Free quote</span></div></div>'+
