@@ -45,3 +45,22 @@
   if(!seen) setTimeout(show,6000);
   document.querySelectorAll('.ab-float a').forEach(function(a){a.addEventListener('mouseenter',function(){})});
 })();
+(function(){
+  var WA='917411657400';
+  var btn=document.querySelector('.ab-float .wa');if(!btn)return;
+  var box=document.createElement('div');box.className='ab-wa';box.setAttribute('role','dialog');box.setAttribute('aria-label','WhatsApp chat');
+  var t=new Date();var hm=('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+  box.innerHTML='<div class="ab-wa-h"><div class="ab-wa-av"><img src="images/favicon.png" alt=""><i></i></div><div><b>Abhaya Pest Control</b><span>Typically replies within minutes</span></div><button class="ab-wa-x" aria-label="Close">&times;</button></div>'+
+   '<div class="ab-wa-body"><div class="ab-wa-msg"><b>Abhaya Pest Control</b>Hi there 👋<br>Pest problem at home or office? Tell us the pest and your area — we\'ll send a free quote.<em>'+hm+'</em></div>'+
+   '<div class="ab-wa-quick">'+['Cockroach','Termite','Bed bugs','Rats','Other'].map(function(q){return '<button>'+q+'</button>'}).join('')+'</div></div>'+
+   '<form class="ab-wa-f"><input placeholder="Type your message…" aria-label="Message"><button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button></form>'+
+   '<a class="ab-wa-go" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Start chat on WhatsApp</a>';
+  document.body.appendChild(box);
+  var inp=box.querySelector('input'),go=box.querySelector('.ab-wa-go');
+  function link(){go.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Abhaya Pest Control, '+(inp.value||'I need pest control service. Please share details.'))}
+  link();inp.addEventListener('input',link);
+  box.querySelectorAll('.ab-wa-quick button').forEach(function(b){b.onclick=function(){inp.value='I need '+b.textContent.toLowerCase()+' control. My area is ';link();inp.focus()}});
+  box.querySelector('form').onsubmit=function(e){e.preventDefault();link();window.open(go.href,'_blank')};
+  btn.addEventListener('click',function(e){e.preventDefault();box.classList.toggle('on');var p=document.querySelector('.ab-pop');if(p)p.classList.remove('on')});
+  box.querySelector('.ab-wa-x').onclick=function(){box.classList.remove('on')};
+})();
