@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /page-404.html
+
+# AI crawlers welcome
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://naveenfreelancer2829-art.github.io/abhaya-pest-control/sitemap.xml
